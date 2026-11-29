@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">⚽</div><div><h1>FOOTBALL VIRAL AI STUDIO</h1><div class="tag">Your mobile football content workshop · Version 1</div></div></div></header>
+<header><div class="brand"><div class="logo">⚽</div><div><h1>FOOTBALL VIRAL AI STUDIO</h1><div class="tag">Your mobile football content workshop · Version 2 · Video Studio Upgrade</div></div></div></header>
 <main>
 <div class="notice"><b>Free-first edition:</b> this installable app works offline for its built-in writing tools. It does not secretly connect to paid AI services. Live news, genuine AI image generation and full video rendering need external services, so this version provides honest planning tools for those tasks.</div>
 <div class="tabs">
@@ -87,9 +87,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </section>
 
 <section id="video" class="panel hidden">
-<div class="card"><h2>Video Studio</h2><p class="help">Builds a short-video plan and scene-by-scene script. Actual video rendering and licensed footage/music are not included in this offline version.</p>
+<div class="card"><h2>Video Studio</h2><p class="help">Turns a title or story into a timed production package: hook, narration, scenes, on-screen text, editing cues and posting guidance. This creates a production plan, not a rendered video.</p>
 <label>Video topic / confirmed story</label><textarea id="videoIdea" placeholder="What happened? Include verified details."></textarea>
-<div class="row"><div><label>Platform format</label><select id="videoPlatform"><option>9:16 vertical (Reels / Shorts / TikTok)</option><option>16:9 landscape (YouTube)</option><option>1:1 square</option></select></div><div><label>Duration</label><select id="duration"><option>20 seconds</option><option selected>30 seconds</option><option>45 seconds</option><option>60 seconds</option></select></div></div>
+<div class="row"><div><label>Platform format</label><select id="videoPlatform"><option>9:16 vertical (Reels / Shorts / TikTok)</option><option>16:9 landscape (YouTube)</option><option>1:1 square</option></select></div><div><label>Duration</label><select id="duration"><option>20 seconds</option><option>30 seconds</option><option selected>35 seconds</option><option>45 seconds</option><option>60 seconds</option></select></div></div>
 <div class="actions"><button onclick="makeVideoPlan()">Create video plan</button></div><div id="videoOut" class="output">Your video plan will appear here.</div><div class="actions"><button class="secondary small" onclick="copy('videoOut')">Copy</button></div></div>
 </section>
 <footer>Football Viral AI Studio · Free-first PWA · Save this app to your Home Screen</footer>
@@ -107,7 +107,37 @@ function makeCaption(){let t=safe($('captionTopic').value);if(!t){alert('Enter a
 function suggestLanguage(){let m={'Nigeria':'English','United States':'English','United Kingdom':'English','France':'French','Spain':'Spanish','Germany':'German','Brazil':'Portuguese','China':'Chinese (Simplified)','Japan':'Japanese','Saudi Arabia':'Arabic','Portugal':'Portuguese','Italy':'Italian','Mexico':'Spanish','Ghana':'English','South Africa':'English'};if(m[$('country').value])$('languageChoice').value=m[$('country').value]}
 function makeLanguageBrief(){let c=$('country').value,l=$('languageChoice').value,t=safe($('languageText').value);if(!c||!t){alert('Choose a country and enter content.');return}setOut('languageOut',`AUDIENCE ADAPTATION REQUEST\nTarget country: ${c}\nPreferred language: ${l}\n\nTranslate and culturally adapt the following content into natural ${l} for football fans in ${c}. Keep player names, club names, competition names, scores and verified facts accurate. Do not invent information. Preserve the original meaning and engaging tone. Return the adapted headline, caption, hashtags and script where applicable.\n\nSOURCE CONTENT:\n${t}\n\nThis is a translation brief. Connect a translation/AI service to perform automatic translation.`)}
 function makeImagePrompt(){let t=safe($('imageIdea').value);if(!t){alert('Describe the image first.');return}setOut('imageOut',`Create a professional football editorial visual: ${t}. Format: ${$('imageFormat').value}. Use dramatic stadium lighting, strong composition, realistic football atmosphere, sharp details and clear focal point. Avoid fake logos, inaccurate player likenesses, watermarks and unnecessary text. If depicting a real player, use a lawful reference image and do not imply an event happened unless verified.`)}
-function makeVideoPlan(){let t=safe($('videoIdea').value);if(!t){alert('Enter the story first.');return}let d=$('duration').value;setOut('videoOut',`VIDEO PLAN — ${d}\nFormat: ${$('videoPlatform').value}\n\n0–3 SEC | HOOK\nOn-screen text: THE STORY EVERY FOOTBALL FAN SHOULD KNOW\nVoice: “Stop scrolling — here is the key story.”\nVisual: Strong opening image or verified match moment.\n\n3–10 SEC | WHAT HAPPENED\nVoice: ${t}\nVisual: Show relevant licensed footage, photos or graphics.\n\n10–20 SEC | WHY IT MATTERS\nVoice: Explain the confirmed context and impact in simple language.\nVisual: Supporting images, score graphic or timeline.\n\nFINAL SECONDS | ENGAGEMENT\nVoice: “What do you think? Tell us in the comments.”\nVisual: Question on screen and page branding.\n\nPOSTING PACK\nGenerate a matching platform caption and relevant hashtags in the Captions & Hashtags section. Use only footage, music and images you have permission to publish. Verify all facts before posting.`)}
+function makeVideoPlan(){
+ const t=safe($('videoIdea').value); if(!t){alert('Enter a title or football story first.');return}
+ const seconds=parseInt($('duration').value)||35, format=$('videoPlatform').value;
+ const clean=t.replace(/[.!?]+$/,'').trim();
+ const title=clean.length>78?clean.slice(0,75).trim()+'…':clean;
+ const hook=clean.toUpperCase().length>68?clean.toUpperCase().slice(0,65).trim()+'…':clean.toUpperCase();
+ const segments=seconds<=20?[
+  [0,3,'HOOK','Wait — football fans need to see this.','Open with the strongest verified image or moment.'],
+  [3,10,'THE STORY',`Here is what we know about ${clean}.`,'Show the key subject, team or player.'],
+  [10,16,'WHY IT MATTERS','This is the detail supporters should pay attention to.','Use a supporting photo, stat card or short licensed clip.'],
+  [16,20,'YOUR TAKE','What is your reaction? Tell us below.','End on a clear question and page branding.']
+ ]:seconds<=30?[
+  [0,3,'HOOK',`Stop scrolling — ${clean}.`,'Lead with a powerful verified visual; add a fast punch-in.'],
+  [3,10,'SET THE SCENE',`The focus today is ${clean}.`,'Identify the player, club or match. Add names and context.'],
+  [10,19,'THE KEY DETAIL','Here is the moment or detail that makes this story important.','Use two or three quick supporting shots or a simple timeline.'],
+  [19,25,'WHY FANS CARE','It could shape the conversation among football supporters.','Show reactions, a relevant statistic or a clean graphic; verify facts.'],
+  [25,seconds,'DEBATE','What do you think? Comment your opinion.','Finish with a bold question and page logo.']
+ ]:[
+  [0,3,'HOOK',`Football fans, look at this: ${clean}!`,'Start with the strongest verified visual. Add a quick zoom and impact sound.'],
+  [3,10,'INTRODUCTION',`Today’s story: ${clean}.`,'Show the main player, club or competition. Use a clear name label.'],
+  [10,19,'THE BACKGROUND','First, understand the context behind this story.','Use a short timeline, relevant match photos or a location graphic.'],
+  [19,27,'THE BIG MOMENT','Now focus on the key moment supporters will remember.','Show the main verified moment; use close-ups and purposeful cuts.'],
+  [27,32,'WHY IT MATTERS','That is why this story is getting attention from football fans.','Use one confirmed statistic or consequence if available; otherwise keep it general.'],
+  [32,seconds,'THE DEBATE','Was this a great moment — or do you see it differently? Tell us below.','End with a comment prompt, page branding and a clean final frame.']
+ ];
+ const stamp=n=>String(n).padStart(2,'0')+'s';
+ let out=`FOOTBALL VIRAL AI STUDIO — VIDEO PRODUCTION PACKAGE\nTITLE: ${title}\nDURATION: ${seconds} seconds\nFORMAT: ${format}\n\nOPENING HOOK / FIRST FRAME\nON-SCREEN TEXT: ${hook}\nVOICE: “Stop scrolling. Here is the football story everyone should understand.”\nEDIT: Start immediately; no logo intro. Use a strong licensed or original visual.\n\nSCENE-BY-SCENE STORYBOARD\n`;
+ segments.forEach((a,i)=>{let [start,end,label,voice,visual]=a;out+=`\nSCENE ${i+1} — ${stamp(start)}–${stamp(end)} | ${label}\nNARRATION: ${voice}\nVISUAL: ${visual}\nON-SCREEN TEXT: ${label==='HOOK'?hook:label}\nEDITING: ${i===0?'Fast opening cut; large readable text.':'Use clean cuts, subtle motion and captions synced to narration.'}\n`});
+ out+=`\nVOICE & SOUND\nVoice style: Confident, energetic football presenter; natural pace and clear pronunciation.\nMusic: Uplifting cinematic sports bed, kept lower than the narration. Use licensed or royalty-free audio.\nSubtitles: Burn in accurate, high-contrast subtitles; highlight only key words.\n\nFINAL POSTING CHECK\n• Confirm every score, date, quote, statistic and claim before publishing.\n• Use footage, photos, logos and music you have permission to use.\n• Keep the opening frame readable on a phone.\n• Create the caption and hashtags in the Captions & Hashtags tab.\n\nIMPORTANT: This is a detailed video production plan. It does not render or export an MP4 video yet.`;
+ setOut('videoOut',out);
+}
 function loadVoices(){let vs=speechSynthesis.getVoices();$('voiceSelect').innerHTML='';vs.forEach((v,i)=>{let o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';$('voiceSelect').appendChild(o)});if(!vs.length)$('voiceSelect').innerHTML='<option>No device voices detected</option>'}
 function speak(){let t=safe($('voiceText').value);if(!t){alert('Paste a script first.');return}if(!('speechSynthesis'in window)){alert('Speech is not supported by this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices(),v=vs[parseInt($('voiceSelect').value)];if(v)u.voice=v;speechSynthesis.speak(u)}
 if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
