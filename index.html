@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Football content creation studio for headlines, articles, captions, hashtags, voice and video planning.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Football Viral AI Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#19283d;--text:#f3f6fb;--muted:#a9b6c8;--accent:#20d69a;--line:#2b3a50;--danger:#ffbd69}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 60%,#0a1422);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 16px 16px;background:#101827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#20d69a,#087f70);display:grid;place-items:center;font-size:23px}
+h1{font-size:19px;margin:0}.tag{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:900px;margin:auto;padding:16px 14px 90px}
+.notice{background:#172a32;border:1px solid #24624f;color:#c7f7e6;padding:12px;border-radius:13px;font-size:13px;line-height:1.5;margin-bottom:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:11px 5px;font-weight:650;font-size:13px}
+.tab.active{background:#174c43;border-color:#20d69a;color:#dffff4}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:18px;margin:0 0 6px}p.help{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
+label{display:block;font-size:13px;color:#d5deea;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#0c1727;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}
+textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:12px 14px;background:var(--accent);color:#06251d;font-weight:750;font-size:14px;cursor:pointer}
+button.secondary{background:#24364e;color:#edf4ff;border:1px solid #3a4c65}
+button.small{padding:8px 10px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.output{white-space:pre-wrap;line-height:1.6;background:#0a1524;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:13px;min-height:65px;overflow-wrap:anywhere}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;background:#213b3a;color:#bff8e6;border-radius:20px;padding:4px 9px;font-size:11px;margin:3px 3px 0 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⚽</div><div><h1>FOOTBALL VIRAL AI STUDIO</h1><div class="tag">Your mobile football content workshop · Version 1</div></div></div></header>
+<main>
+<div class="notice"><b>Free-first edition:</b> this installable app works offline for its built-in writing tools. It does not secretly connect to paid AI services. Live news, genuine AI image generation and full video rendering need external services, so this version provides honest planning tools for those tasks.</div>
+<div class="tabs">
+<button class="tab active" data-tab="headlines">Headlines</button><button class="tab" data-tab="article">Articles</button><button class="tab" data-tab="captions">Captions & hashtags</button><button class="tab" data-tab="language">Country & language</button><button class="tab" data-tab="voice">Voice studio</button><button class="tab" data-tab="image">Image studio</button><button class="tab" data-tab="video">Video studio</button>
+</div>
+
+<section id="headlines" class="panel">
+<div class="card"><h2>Headline Generator</h2><p class="help">Create the exact number requested. Add a verified football topic; this tool does not fetch live news or invent match results.</p>
+<label>Football topic or verified fact</label><textarea id="topic" placeholder="Example: Liverpool beat Manchester United 2–0 in a verified match"></textarea>
+<div class="row"><div><label>Number of headlines</label><input id="count" type="number" min="1" max="20" value="5"></div><div><label>Style</label><select id="style"><option value="viral">Viral / curiosity</option><option value="breaking">Breaking-news style</option><option value="debate">Debate / opinion</option><option value="emotional">Emotional</option></select></div></div>
+<div class="actions"><button onclick="makeHeadlines()">Generate headlines</button></div><div id="headOut" class="output">Your headlines will appear here.</div><div class="actions"><button class="secondary small" onclick="copy('headOut')">Copy</button></div></div>
+</section>
+
+<section id="article" class="panel hidden">
+<div class="card"><h2>Football Article Builder</h2><p class="help">Build a structured draft from facts you provide. Check names, dates, scores and quotes before publishing.</p>
+<label>Topic / confirmed facts</label><textarea id="articleTopic" placeholder="Who, what, when, where, score and important details"></textarea>
+<label>Article angle</label><select id="angle"><option>Match report</option><option>Player spotlight</option><option>Transfer update</option><option>Fan debate</option><option>Preview</option></select>
+<div class="actions"><button onclick="makeArticle()">Create article draft</button></div><div id="articleOut" class="output">Your article draft will appear here.</div><div class="actions"><button class="secondary small" onclick="copy('articleOut')">Copy</button></div></div>
+</section>
+
+<section id="captions" class="panel hidden">
+<div class="card"><h2>Viral Captions & Hashtags</h2><p class="help">Create platform-ready copy. Hashtags are suggestions, not guaranteed trending tags.</p>
+<label>Football content or headline</label><textarea id="captionTopic" placeholder="Paste your headline, story or video summary"></textarea>
+<div class="row"><div><label>Platform</label><select id="platform"><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>Instagram</option></select></div><div><label>Club / player / competition (optional)</label><input id="tags" placeholder="e.g. Arsenal, Saka, Premier League"></div></div>
+<div class="actions"><button onclick="makeCaption()">Generate caption + hashtags</button></div><div id="captionOut" class="output">Your caption and hashtags will appear here.</div><div class="actions"><button class="secondary small" onclick="copy('captionOut')">Copy</button></div></div>
+</section>
+
+<section id="language" class="panel hidden">
+<div class="card"><h2>Country & Language Adaptation</h2><p class="help">Choose the country and preferred language for your target audience. This version prepares a translation brief; it does not claim to translate automatically without a translation service.</p>
+<label>Target country</label><select id="country" onchange="suggestLanguage()"><option value="">Choose a country</option><option>Nigeria</option><option>United States</option><option>United Kingdom</option><option>France</option><option>Spain</option><option>Germany</option><option>Brazil</option><option>China</option><option>Japan</option><option>Saudi Arabia</option><option>Portugal</option><option>Italy</option><option>Mexico</option><option>Ghana</option><option>South Africa</option></select>
+<label>Preferred language</label><select id="languageChoice"><option>English</option><option>French</option><option>Spanish</option><option>German</option><option>Portuguese</option><option>Chinese (Simplified)</option><option>Japanese</option><option>Arabic</option><option>Italian</option></select>
+<label>Content to adapt</label><textarea id="languageText" placeholder="Paste your headline, caption or script"></textarea>
+<div class="actions"><button onclick="makeLanguageBrief()">Prepare language brief</button></div><div id="languageOut" class="output">Your language brief will appear here.</div><div class="actions"><button class="secondary small" onclick="copy('languageOut')">Copy</button></div></div>
+</section>
+
+<section id="voice" class="panel hidden">
+<div class="card"><h2>Voice Studio</h2><p class="help">Uses voices already available in your phone/browser. Voice availability and audio-file download support depend on your device.</p>
+<label>Script to read</label><textarea id="voiceText" placeholder="Paste your football narration"></textarea>
+<label>Available voice</label><select id="voiceSelect"></select>
+<div class="actions"><button onclick="speak()">▶ Play narration</button><button class="secondary" onclick="speechSynthesis.cancel()">Stop</button></div><p class="muted" id="voiceNote">If no voices appear, check your Android text-to-speech settings and reload the app.</p></div>
+</section>
+
+<section id="image" class="panel hidden">
+<div class="card"><h2>Image Studio</h2><p class="help">Creates a detailed prompt you can use with an image-generation service. This free offline version does not render an AI image itself.</p>
+<label>Image idea</label><textarea id="imageIdea" placeholder="Example: dramatic football stadium under floodlights after a last-minute goal"></textarea>
+<label>Image format</label><select id="imageFormat"><option>Square 1:1 social post</option><option>Portrait 4:5 social post</option><option>Vertical 9:16 Reel / Short</option><option>Landscape 16:9 thumbnail</option></select>
+<div class="actions"><button onclick="makeImagePrompt()">Create image prompt</button></div><div id="imageOut" class="output">Your image prompt will appear here.</div><div class="actions"><button class="secondary small" onclick="copy('imageOut')">Copy</button></div></div>
+</section>
+
+<section id="video" class="panel hidden">
+<div class="card"><h2>Video Studio</h2><p class="help">Builds a short-video plan and scene-by-scene script. Actual video rendering and licensed footage/music are not included in this offline version.</p>
+<label>Video topic / confirmed story</label><textarea id="videoIdea" placeholder="What happened? Include verified details."></textarea>
+<div class="row"><div><label>Platform format</label><select id="videoPlatform"><option>9:16 vertical (Reels / Shorts / TikTok)</option><option>16:9 landscape (YouTube)</option><option>1:1 square</option></select></div><div><label>Duration</label><select id="duration"><option>20 seconds</option><option selected>30 seconds</option><option>45 seconds</option><option>60 seconds</option></select></div></div>
+<div class="actions"><button onclick="makeVideoPlan()">Create video plan</button></div><div id="videoOut" class="output">Your video plan will appear here.</div><div class="actions"><button class="secondary small" onclick="copy('videoOut')">Copy</button></div></div>
+</section>
+<footer>Football Viral AI Studio · Free-first PWA · Save this app to your Home Screen</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));b.classList.add('active');$(b.dataset.tab).classList.remove('hidden')}));
+function safe(v){return (v||'').trim()}
+function setOut(id,text){$(id).textContent=text}
+function copy(id){let t=$(id).textContent;if(!t||t.startsWith('Your ')){alert('Generate some content first.');return}navigator.clipboard?.writeText(t).then(()=>alert('Copied.')).catch(()=>alert('Select the text and copy it manually.'))}
+function makeHeadlines(){let t=safe($('topic').value),n=Math.max(1,Math.min(20,parseInt($('count').value)||5)),s=$('style').value;if(!t){alert('Enter a verified football topic first.');return}
+let templates={viral:['The Football World Is Talking About This: {t}','What Happens Next Could Change Everything for {t}','Fans Have a Big Question About {t}','The Story Behind {t} You Need to Know','One Moment Could Define {t}','Here Is Why {t} Has Everyone Talking','The Big Talking Point After {t}','Is This a Turning Point for {t}?'],breaking:['BREAKING: The Latest on {t}','JUST IN: What We Know About {t}','Football Update: The Key Facts on {t}','Official Details: What Happened With {t}','The Latest Developments in {t}'],debate:['Was {t} the Right Outcome?','Fans Are Divided Over {t} — What Do You Think?','Does {t} Change the Bigger Picture?','Who Benefits Most From {t}?','Is It Time to Rethink the Debate Around {t}?'],emotional:['A Moment Football Fans Will Remember: {t}','The Passion Behind {t} Says It All','This Is Why Football Means So Much: {t}','A Story of Hope, Pressure and {t}','Football Never Fails to Create Moments Like {t}']};let a=templates[s],out=[];for(let i=0;i<n;i++)out.push((i+1)+'. '+a[i%a.length].replaceAll('{t}',t));setOut('headOut',out.join('\n'))}
+function makeArticle(){let t=safe($('articleTopic').value);if(!t){alert('Enter the verified facts first.');return}let a=$('angle').value;setOut('articleOut',`${a.toUpperCase()}\n\n${t}\n\nWHY IT MATTERS\nThe details above give supporters a reason to follow this story. The next developments, official comments and reactions from the people involved will help show what it means for the club, player or competition.\n\nWHAT TO WATCH NEXT\nLook for confirmed updates from the clubs, competition organisers and reliable journalists. Avoid treating rumours as confirmed news.\n\nDISCUSSION\nWhat is your view on this story? Share your thoughts respectfully.\n\nEDITOR'S CHECK: Verify every name, date, score, statistic and quotation before publishing.`)}
+function makeCaption(){let t=safe($('captionTopic').value);if(!t){alert('Enter a headline or story first.');return}let p=$('platform').value,extra=safe($('tags').value),base=`⚽ ${t}\n\nFootball never stops giving us something to talk about! What is your reaction? Share your opinion in the comments and send this to another football fan.\n\n`;let hash=['#Football','#FootballNews','#FootballFans','#Soccer','#MatchDay'];if(extra)extra.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>hash.push('#'+x.replace(/[^a-zA-Z0-9]/g,'')));hash.push(p==='YouTube'?'#Shorts':'#'+p);setOut('captionOut',`${p.toUpperCase()} CAPTION\n\n${base}${[...new Set(hash)].join(' ')}\n\nNote: These are relevant hashtag suggestions, not verified live trending hashtags.`)}
+function suggestLanguage(){let m={'Nigeria':'English','United States':'English','United Kingdom':'English','France':'French','Spain':'Spanish','Germany':'German','Brazil':'Portuguese','China':'Chinese (Simplified)','Japan':'Japanese','Saudi Arabia':'Arabic','Portugal':'Portuguese','Italy':'Italian','Mexico':'Spanish','Ghana':'English','South Africa':'English'};if(m[$('country').value])$('languageChoice').value=m[$('country').value]}
+function makeLanguageBrief(){let c=$('country').value,l=$('languageChoice').value,t=safe($('languageText').value);if(!c||!t){alert('Choose a country and enter content.');return}setOut('languageOut',`AUDIENCE ADAPTATION REQUEST\nTarget country: ${c}\nPreferred language: ${l}\n\nTranslate and culturally adapt the following content into natural ${l} for football fans in ${c}. Keep player names, club names, competition names, scores and verified facts accurate. Do not invent information. Preserve the original meaning and engaging tone. Return the adapted headline, caption, hashtags and script where applicable.\n\nSOURCE CONTENT:\n${t}\n\nThis is a translation brief. Connect a translation/AI service to perform automatic translation.`)}
+function makeImagePrompt(){let t=safe($('imageIdea').value);if(!t){alert('Describe the image first.');return}setOut('imageOut',`Create a professional football editorial visual: ${t}. Format: ${$('imageFormat').value}. Use dramatic stadium lighting, strong composition, realistic football atmosphere, sharp details and clear focal point. Avoid fake logos, inaccurate player likenesses, watermarks and unnecessary text. If depicting a real player, use a lawful reference image and do not imply an event happened unless verified.`)}
+function makeVideoPlan(){let t=safe($('videoIdea').value);if(!t){alert('Enter the story first.');return}let d=$('duration').value;setOut('videoOut',`VIDEO PLAN — ${d}\nFormat: ${$('videoPlatform').value}\n\n0–3 SEC | HOOK\nOn-screen text: THE STORY EVERY FOOTBALL FAN SHOULD KNOW\nVoice: “Stop scrolling — here is the key story.”\nVisual: Strong opening image or verified match moment.\n\n3–10 SEC | WHAT HAPPENED\nVoice: ${t}\nVisual: Show relevant licensed footage, photos or graphics.\n\n10–20 SEC | WHY IT MATTERS\nVoice: Explain the confirmed context and impact in simple language.\nVisual: Supporting images, score graphic or timeline.\n\nFINAL SECONDS | ENGAGEMENT\nVoice: “What do you think? Tell us in the comments.”\nVisual: Question on screen and page branding.\n\nPOSTING PACK\nGenerate a matching platform caption and relevant hashtags in the Captions & Hashtags section. Use only footage, music and images you have permission to publish. Verify all facts before posting.`)}
+function loadVoices(){let vs=speechSynthesis.getVoices();$('voiceSelect').innerHTML='';vs.forEach((v,i)=>{let o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';$('voiceSelect').appendChild(o)});if(!vs.length)$('voiceSelect').innerHTML='<option>No device voices detected</option>'}
+function speak(){let t=safe($('voiceText').value);if(!t){alert('Paste a script first.');return}if(!('speechSynthesis'in window)){alert('Speech is not supported by this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices(),v=vs[parseInt($('voiceSelect').value)];if(v)u.voice=v;speechSynthesis.speak(u)}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
